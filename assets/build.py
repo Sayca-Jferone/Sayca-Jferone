@@ -371,22 +371,11 @@ def hexpts(cx: float, cy: float, r: float, scale_x: float = 1.0) -> str:
 
 
 def emblem(s: Svg, cx: float, cy: float, k: float) -> None:
-    """The hexagonal cube mark: nested hexagons joined by six spokes."""
-    radii = [(95, 10), (42, 5), (19, 2.6), (8.5, 1.4), (3.8, 0.8)]
-    spokes = [(95, 42, 6.5), (42, 19, 3.4), (19, 0, 1.4)]
-    out = [f'<g fill="none" stroke="{INK}" stroke-linejoin="miter">']
-    for r, sw in radii:
-        out.append(f'<polygon points="{hexpts(cx, cy, r * k)}" '
-                   f'stroke-width="{sw * k:.2f}"/>')
-    for r1, r2, sw in spokes:
-        for a in range(-90, 270, 60):
-            c, sn = cos(radians(a)), sin(radians(a))
-            out.append(
-                f'<path d="M{cx + r1 * k * c:.2f} {cy + r1 * k * sn:.2f}'
-                f'L{cx + r2 * k * c:.2f} {cy + r2 * k * sn:.2f}" '
-                f'stroke-width="{sw * k:.2f}"/>')
-    out.append("</g>")
-    s.add("".join(out))
+    """The cube mark, from saycalabs.design (img/mark.svg, unchanged)."""
+    mark = (HERE / "img" / "mark.svg").read_text(encoding="utf-8")
+    outline = mark[mark.index("<path"):mark.index("</svg>")].strip()
+    s.add(f'<g transform="translate({cx:.2f} {cy:.2f}) scale({k})">'
+          f"{outline}</g>")
 
 
 def kv(s: Svg, x: float, y: float, w: float, h: float, label: str,
